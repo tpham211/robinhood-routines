@@ -108,14 +108,15 @@ Proposed targets:
 - **Floor: $27,000.** A close below it halts the stock sleeve
   (RECOVERY_MODE) until we talk.
 
-## 4. The strategy: core, satellite, floor
+## 4. The strategy: core, satellite, floor (decided 2026-12-26: 80 / 20)
 
-Split the account into three sleeves. Percentages are of total account value.
+Split the account into two sleeves. Percentages are of total account value.
 
-### Core: 60% (~$17,300)
+### Core: 80% (~$23,100)
 
-- 35% SPY, 25% QQQ. Buy in three equal weekly tranches (one per Monday morning
-  run) so the entry is averaged over three weeks.
+- 48% SPY, 32% QQQ. Buy in weekly tranches of up to one third of the target
+  (one per morning run, at least four sessions apart) so the entry is
+  averaged over about three weeks.
 - No stops on the core. It is never sold by an intraday run.
 - One rule, checked once a month on the first trading day: if SPY's last
   monthly close is below its 200-day moving average, cut the core to half
@@ -127,18 +128,15 @@ Split the account into three sleeves. Percentages are of total account value.
 This is the part of the plan that actually gets to $34k. The 2026 system
 failed to capture beta in a flat tape; this captures it by construction.
 
-### Satellite: 25% (~$7,200), the agentic stock sleeve
+### Satellite: 20% (~$5,800), the agentic stock sleeve
 
 The four routines keep running, but only on this sleeve, with the rule
-changes in section 5. Maximum 4 positions, each 5–7% of the total account.
+changes in section 5. Maximum 3 positions, each 3–7% of the total account.
+Whatever the satellite has not deployed sits in cash; it never borrows from
+the core allocation, and the core never borrows from it.
 
 If the satellite repeats 2026 (−13% on its own capital) the account loses
-about 3%, not 13%. If the rules below work, it adds a few points a year.
-
-### Cash: 15% (~$4,300)
-
-Reserve plus whatever the satellite has not deployed. The satellite does not
-borrow from the core allocation.
+about 2.6%, not 13%. If the rules below work, it adds a point or two a year.
 
 ## 5. Satellite rule changes
 
@@ -148,7 +146,7 @@ Each change maps to a line in the diagnosis.
 - No entry when ATR14 / price > 3.5% at the time of purchase.
 - Risk per position: 0.5% of total account (~$145). Shares =
   risk ÷ (stop distance in dollars). Cap at 7% of account; skip if under 3%.
-- Maximum 4 concurrent positions.
+- Maximum 3 concurrent positions.
 
 **B. One trading run, not four (fixes #2)**
 - Morning 9:45 run: the only run that may sell on rules or buy.
@@ -200,9 +198,9 @@ Each change maps to a line in the diagnosis.
 ## 6. What this is expected to do
 
 Rough, not a forecast. If 2027 is an ordinary year for the index (call it
-+8–10%), the core adds $1,400–1,700. If the satellite earns +10–15% on its
-own capital, it adds $700–1,100. End of 2027 lands around $31,000–31,700,
-which is the checkpoint. $34,000 is a 2028 number unless the market has a
++8–10%), the core adds $1,800–2,300. If the satellite earns +10–15% on its
+own capital, it adds $600–900. End of 2027 lands around $31,300–32,100,
+which clears the checkpoint. $34,000 is a 2028 number unless the market has a
 strong year. A down year puts the account in the high $20s, and the floor
 keeps the satellite from making it worse.
 
@@ -212,18 +210,20 @@ If you would rather not run a stock sleeve at all: 100% core (60% SPY, 40%
 QQQ) with the monthly 200-day rule, and the four routines collapse into one
 monthly run. Lower cost, less to maintain, and historically it beats most
 active systems of this size. The satellite exists only because you want the
-agent to earn its keep, and 25% is the size at which a repeat of 2026 is
+agent to earn its keep, and 20% is the size at which a repeat of 2026 is
 survivable.
 
-## 8. Implementation, once approved
+## 8. Implementation (done 2026-12-26)
 
-1. Decide: core + satellite (section 4) or 100% core (section 7).
-2. I rewrite the routine files on a new branch on top of the open Dec 2
-   pull request, with the rules in section 5, the sleeve accounting, the
-   core tranche schedule and the monthly core check.
-3. You paste the new prompts into the scheduled tasks as before. The 1:30
-   and 3:00 tasks can be merged into one 2:30 monitor run if you prefer.
-4. First morning run after the paste buys core tranche 1 of 3.
+1. Decision: 80% core, 20% satellite.
+2. The four routine files and the README were rewritten on top of the Dec 2
+   rules with the rules in section 5, the sleeve accounting, the weekly
+   core tranche and the monthly core mode check.
+3. Paste the new prompts into the scheduled tasks as before. The 1:30 and
+   3:00 files are identical monitors; one can be disabled.
+4. The first morning run after the paste computes the core mode from
+   November's month-end close (likely HALF, so it builds toward 40% first)
+   and buys core tranche 1. Satellite buys wait for a RISK-ON regime.
 
 Two side notes. The account is a cash account, so the core tranches will use
 settled cash; that is fine, there is $26.6k settled. And with this much
